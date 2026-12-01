@@ -5,6 +5,14 @@
 When approving PRs, keep comments sparse and concise. Thank the author with an emoji medal. Focus on brief
 acknowledgment and essential notes only.
 
+## Prepare PR Orientation
+
+Before detailed review, prepare the briefing and full linked walkthrough required
+by the [PR Navigation Guide](pr-navigation-guide.md), unless the user explicitly
+skips orientation. Include unchanged context and supporting connections without
+waiting for follow-up questions. Orientation does not complete correctness review
+or authorize posting a review.
+
 ## Submit Reviews as Draft
 
 Always submit PR reviews as drafts first. This lets you revisit and refine comments before the author is notified. Only

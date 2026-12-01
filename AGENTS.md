@@ -125,6 +125,14 @@ See [.agents/references/git-workflow-details.md](.agents/references/git-workflow
 
 See [.agents/references/pr-guidelines.md](.agents/references/pr-guidelines.md) for full details.
 
+## PR Understanding and Navigation
+
+When asked to understand, navigate, walk through, or review a pull request, follow
+the [PR Navigation Guide](.agents/references/pr-navigation-guide.md) unless the user
+explicitly skips orientation. Proactively prepare the linked code map and full
+walkthrough, including unchanged context; do not require the user to drive the
+investigation through follow-up questions.
+
 ## Jira
 
 Follow [.agents/references/jira-guidelines.md](.agents/references/jira-guidelines.md) when creating
@@ -162,6 +170,7 @@ Follow [.agents/references/markdown-guidelines.md](.agents/references/markdown-g
 - [.agents/references/pr-guidelines.md](.agents/references/pr-guidelines.md) — PR descriptions, Jira sync, Gemini reviews
 - [.agents/references/jira-guidelines.md](.agents/references/jira-guidelines.md) — issue creation defaults, change previews, user confirmation, and preservation of existing values
 - [.agents/references/pr-review-guidelines.md](.agents/references/pr-review-guidelines.md) — PR review process, nit vs error classification, Go review standards
+- [.agents/references/pr-navigation-guide.md](.agents/references/pr-navigation-guide.md) — proactive PR orientation, linked code routes, prepared walkthroughs, and evidence gaps
 - [.agents/references/git-workflow-details.md](.agents/references/git-workflow-details.md) — branching, remotes, validation, worktrees, test coverage
 - [.agents/references/directory-summaries.md](.agents/references/directory-summaries.md) — subdirectory/org descriptions
 - [.agents/references/feedback-rules.md](.agents/references/feedback-rules.md) — behavioral rules from user corrections
