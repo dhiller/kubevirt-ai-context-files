@@ -27,6 +27,19 @@ Follow [.agents/references/documentation-guidelines.md](.agents/references/docum
 when changing documentation or agent guidance: keep project knowledge in
 human-facing docs and agent entry points thin.
 
+## Source File Headers
+
+Follow [Source File Header Guidelines](.agents/references/file-header-guidelines.md)
+before creating or changing source file headers. Repository-specific requirements
+take precedence over the local fallback.
+
+## Agentic Development Lifecycle
+
+Follow the [ADLC reference](.agents/references/agentic-development-lifecycle.md)
+when agents investigate, plan, edit, test, or publish software changes. It covers
+scope, least privilege, traceability, validation, bounded autonomy, and recovery
+without replacing the design/test and publication approval gates below.
+
 ## Design-First Development
 
 For non-trivial behavioral changes, follow
@@ -164,8 +177,10 @@ Follow [.agents/references/markdown-guidelines.md](.agents/references/markdown-g
 
 ## Reference Files
 
+- [.agents/references/agentic-development-lifecycle.md](.agents/references/agentic-development-lifecycle.md) — agent scope, least privilege, traceability, validation, autonomy, and recovery
 - [.agents/references/design-first-workflow.md](.agents/references/design-first-workflow.md) — risk-based design and test gates, contracts, and approval scope
 - [.agents/references/documentation-guidelines.md](.agents/references/documentation-guidelines.md) — documentation-first approach, thin entry points, extraction, and reachability checks
+- [.agents/references/file-header-guidelines.md](.agents/references/file-header-guidelines.md) — header policy discovery, yearless KubeVirt fallback, complete Apache 2.0 notice, and preservation checks
 - [.agents/references/conventional-commits.md](.agents/references/conventional-commits.md) — commit format, types, breaking changes, examples
 - [.agents/references/pr-guidelines.md](.agents/references/pr-guidelines.md) — PR descriptions, Jira sync, Gemini reviews
 - [.agents/references/jira-guidelines.md](.agents/references/jira-guidelines.md) — issue creation defaults, change previews, user confirmation, and preservation of existing values

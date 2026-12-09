@@ -53,6 +53,8 @@ include an unsolicited completed implementation alongside the proposal.
 
 - Write tests against the approved behavior using repository conventions. Test
   observable contracts rather than duplicating the proposed production logic.
+- Apply the [test-writing quality checklist](test-writing-guidelines.md) before
+  presenting tests for approval, including its checks for misleading passes.
 - Demonstrate the regression failure where feasible. Distinguish the expected
   behavioral failure from compilation errors, environment failures, and unrelated
   failures. For new behavior, show which acceptance criteria are not yet met.

@@ -52,6 +52,8 @@ For work using the [Design-First Development Workflow](design-first-workflow.md)
   criteria. Flag unapproved material deviations; do not retroactively assume approval.
 - Verify that tests exercise the agreed behavior, including relevant errors and
   edge cases, and inspect actual validation results rather than relying on a summary.
+- Evaluate new or modified tests against the
+  [test-writing quality checklist](test-writing-guidelines.md).
 - Retain targeted code review for high-risk logic, especially concurrency,
   security, persistence, reconciliation, and failure recovery. An approved design
   or diagram is not evidence that its implementation is correct.
