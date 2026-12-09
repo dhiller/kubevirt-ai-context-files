@@ -6,7 +6,7 @@ This is local workflow advice for KubeVirt SIG-CI maintenance, not upstream
 project policy or automatic model routing. It helps an agent suggest a model to
 the user before substantial work or when the work changes materially.
 
-Catalog last checked: **2026-11-25**, through OpenCode's model-discovery tool.
+Catalog last checked: **2026-12-09**, through OpenCode's model-discovery tool.
 The recommendations below are provisional evaluation candidates, not benchmarked
 winners. Catalog presence confirms a selectable model reference, not successful
 gateway access, reasoning quality, latency, or actual billing. Model names,
@@ -131,12 +131,19 @@ For OpenCode, use `/models` to select the main session model. Selecting a primar
 agent does not by itself replace an existing session's selected model.
 
 When delegation is already authorized, prefer an appropriate configured worker
-over asking the user to change the whole parent session. The configuration
-verified during this setup used:
+over asking the user to change the whole parent session. The global
+configuration verified on 2026-12-09 (`~/.config/opencode/opencode.json`, all
+providers routed through an EnMaaS gateway) used:
 
-- `explore`: Luna Low, for bounded discovery.
-- `general`: Terra Medium, for routine multi-step work.
-- `/ci-build <prow-build-url>`: a child session using Sol High and `analyze-build`.
+- `explore`: Luna Low (`openai/gpt-6-luna#low`), for bounded discovery.
+- `luna`: Luna Low (`openai/gpt-6-luna#low`), for bounded analysis and drafting.
+- `terra`: Terra Medium (`openai/gpt-6.1-terra#medium`), for routine multi-step
+  and mechanical work.
+- `general`: inherits the session model; no model of its own.
+- Default session model: `zai/glm-5.3`, a config alias to the gateway's
+  `rits/zai-org/glm-5-3`.
+- No commands are defined in the global configuration; the `/ci-build` command
+  from earlier snapshots no longer exists.
 
 These are configuration snapshots, not built-in guarantees. Inspect current
 configuration before promising a particular assignment. A subagent's explicit
@@ -147,6 +154,15 @@ overrides its selected agent's model. A skill alone does not select a model.
 
 - Use OpenCode's model-discovery tool, `/models`, or `opencode models` to check
   available references. Inspect the variants before recommending a suffix.
+- Ask the discovery tool for all versions before declaring a reference missing;
+  default listings hide older versions, which made `gpt-6.2-sol`,
+  `gpt-6.2-astra`, and `zai/glm-5.3` look unavailable during the 2026-12-09
+  check.
+- Config reloads depend on file watching. When watching fails
+  (`inotify_add_watch ... failed` in the server log), saving the file does not
+  reload the running server; force it with
+  `opencode api post /api/location/reload` or a client `/reload`, and verify
+  with `opencode debug agents`.
 - Use `opencode debug agents` to inspect registered agents, modes, and model
   preferences. Subagent-only profiles are not primary-agent picker entries.
 - Inspect the actual child session model when verifying delegation. A successful
@@ -164,7 +180,8 @@ substitutions:
 - `anthropic/claude-haiku-5-5`: discovery and extraction.
 - `google/gemini-flash-latest`: bounded summaries and extraction.
 - `google/gemini-4-neon`: second-opinion analysis.
-- `enmaas/rits/zai-org/glm-5-3`: routine coding and summaries.
+- `enmaas/rits/zai-org/glm-5-3`: routine coding and summaries; configured as
+  the default `zai/glm-5.3` via a model alias.
 - `enmaas/rits/deepseek-ai/DeepSeek-V4.1-Flash-1017`: bounded analysis and tool use.
 
 Compare candidates against resolved incidents: a type-check error, an
