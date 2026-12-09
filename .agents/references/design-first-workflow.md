@@ -19,6 +19,15 @@ Classify the task before editing and briefly explain the classification:
   edits. Configuration and scripts that change runtime or CI behavior count as
   implementation, not merely documentation.
 
+Keep this risk classification separate from the
+[effort choice](agentic-development-lifecycle.md#choose-proportionate-effort).
+A small security fix may need strong safeguards without a long design document.
+When checkpoint overhead presents a consequential trade-off, ask: "Given this
+change's risk and reversibility, do you want separate design/test checkpoints,
+or explicitly combined checkpoints for this named task?" Keep separate gates
+unless the user explicitly combines them under the approval semantics below.
+Effort choices do not waive repository requirements or publication approval.
+
 Follow applicable repository contributor requirements. This is local agent
 workflow, not a claim that a project has adopted these approval requirements.
 Skills and automated workflows must honor these gates; invoking a skill does not
@@ -45,9 +54,14 @@ Present a compact design brief:
 6. **Risks:** compatibility, rollout, recovery, resource use, and operational
    implications where relevant.
 
-Use the artifact rules below to decide whether signatures, an ADR, or a diagram
-are needed. End by requesting approval for test generation only, and wait. Do not
-include an unsolicited completed implementation alongside the proposal.
+Before generating signatures, an ADR, or a diagram, resolve: "Which unresolved
+decision would this artifact clarify? Would a short explanation with source links
+be sufficient?" Apply the artifact rules below; do not ask the user when the
+answer is already clear.
+
+Unless the user explicitly combined gates, end by requesting approval for test
+generation only, and wait. Do not include an unsolicited completed implementation
+alongside the proposal.
 
 ## Phase 2: Tests — Stop for Approval
 
@@ -67,7 +81,8 @@ include an unsolicited completed implementation alongside the proposal.
   return to Phase 1.
 
 Present the tests, their mapping to acceptance criteria, and actual results.
-Request approval for implementation, and wait.
+Unless the user explicitly combined gates, request approval for implementation,
+and wait.
 
 ## Phase 3: Implement and Validate
 
@@ -122,9 +137,11 @@ architecture in this local workflow file or create a parallel source of truth.
 
 ### Diagrams
 
-Include a Mermaid flowchart, state diagram, or sequence diagram in the design
-brief for non-trivial state transitions, reconciliation, retries, concurrency,
-or cross-component interactions. Do not require a diagram for every failure.
+Include a Mermaid flowchart, state diagram, or sequence diagram when it clarifies
+an unresolved decision about non-trivial state transitions, reconciliation,
+retries, concurrency, or cross-component interactions better than concise prose
+and source links. Do not require a diagram solely because a change touches one
+of these areas.
 
 Distinguish observed current behavior from proposed behavior and mark unverified
 transitions or assumptions. Diagrams explain a model; they do not prove a root

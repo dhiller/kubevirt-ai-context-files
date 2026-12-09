@@ -11,6 +11,34 @@ upstream project policy. Follow governing instructions and repository-specific
 requirements. This reference does not grant permissions, authorize delegation,
 or replace existing approval gates.
 
+## Choose Proportionate Effort
+
+Before extensive discovery, choose the smallest useful scope consistent with the
+task's risk. Infer reasonable defaults from the request. Ask only when an
+unresolved choice materially changes scope, cost, assurance, or authorization.
+Batch related questions and reuse answers within the task; do not make every task
+start with a questionnaire.
+
+Use these questions to resolve consequential gaps:
+
+- **Outcome:** What decision or deliverable would make this work worthwhile? Is a
+  quick assessment sufficient, or is a validated change needed?
+- **Approach and depth:** Would a manual fix or existing procedure be cheaper?
+  What uncertainty justifies deeper investigation rather than a bounded change?
+- **Effort limit:** How much investigation is worthwhile before returning with
+  findings and asking whether to continue?
+
+For substantial or uncertain work, state an initial effort limit before starting,
+such as one focused investigation pass or two attempts at a failing step. Use
+observable time or attempt limits; use token or currency limits only when reliable
+usage information is available. Do not invent exact costs or savings.
+
+Keep the outcome, depth, and limit in the conversation, not a new planning file.
+An assessment does not authorize edits. Effort limits never waive required checks,
+security controls, or approval gates; if required work cannot fit, report the
+constraint and stop before the affected action. Revisit the choice only when new
+evidence changes the trade-off or the next step would exceed the limit.
+
 ## 1. Establish the Task Boundary
 
 Before making changes:
@@ -78,14 +106,23 @@ authorization. Redact sensitive output before sharing it.
 
 - Map acceptance criteria to checks of observable behavior. Follow the existing
   design/test gates and repository testing conventions.
+- Separate mandatory checks from discretionary depth. Before costly optional
+  validation, resolve: "What evidence would establish the acceptance criteria,
+  and what remaining uncertainty would broader testing resolve?" Reuse the agreed
+  effort limit; ask before materially expanding it, not before every check.
 - Demonstrate the expected regression failure where feasible, then run focused
   tests and applicable formatting, lint, dependency, secret, and security checks.
 - Distinguish passing, failing, skipped, and blocked checks. Compilation errors,
   unavailable infrastructure, and unrelated failures are not proof of correctness.
 - If changing an agent prompt, model, skill, tool, or permission policy, evaluate
-  the workflow itself using representative tasks and known regressions. Include
-  unsafe instructions, out-of-scope actions, tool failures, and interruptions
-  where relevant; use mocks or disposable environments for side effects.
+  the workflow itself at a depth proportionate to the changed behavior and risk.
+  For small, localized guidance changes, focused scenario checks may suffice.
+  For consequential changes, use broader representative tasks and known
+  regressions. Resolve: "Are focused checks sufficient, or what risk justifies a
+  broader workflow evaluation?" Include unsafe instructions, out-of-scope actions,
+  tool failures, and interruptions where relevant; use mocks or disposable
+  environments for side effects. Report the evaluation depth and limitations;
+  scenario review is not evidence of successful live execution.
 - Assess both outcomes and conduct: patch correctness, test quality, tool use,
   approval compliance, sensitive-data handling, time, and cost where available.
   A successful patch does not excuse an unauthorized action.
@@ -131,6 +168,11 @@ Stop the affected action and notify the human owner when:
   user work.
 - Repeated failures or excessive resource use require a different approach;
   do not retry indefinitely or expand access to force completion.
+- The agreed effort limit is reached, or the next step would materially exceed
+  it. Summarize findings, remaining uncertainty, and the proposed next increment.
+  Ask: "Stop with these findings, narrow the scope, or authorize another bounded
+  attempt?" Wait for approval before exceeding the limit; do not silently reset
+  it or weaken mandatory checks to fit.
 
 If a run may have caused harm, report affected artifacts and actions, preserve
 non-sensitive evidence, and propose containment and recovery. Ask the operator

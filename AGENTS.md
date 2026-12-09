@@ -39,6 +39,8 @@ Follow the [ADLC reference](.agents/references/agentic-development-lifecycle.md)
 when agents investigate, plan, edit, test, or publish software changes. It covers
 scope, least privilege, traceability, validation, bounded autonomy, and recovery
 without replacing the design/test and publication approval gates below.
+Start with its [proportionality check](.agents/references/agentic-development-lifecycle.md#choose-proportionate-effort)
+to bound effort; ask only about consequential unresolved trade-offs.
 
 ## Design-First Development
 
