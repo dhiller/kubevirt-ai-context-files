@@ -27,6 +27,70 @@ filters:
 - Do NOT use `/retest {lane-name}` — that is not a valid Prow command
 - Only retrigger **required** lanes that failed — optional lanes don't block merge
 
+## Issue and PR Lifecycle Labels (stale, rotten, frozen)
+
+KubeVirt's staleness automation has two parts:
+
+1. Hourly `commenter` ProwJobs for the whole `kubevirt` org (public issues and
+   PRs only), defined in
+   `kubevirt.io/project-infra/github/ci/prow-deploy/files/jobs/kubevirt/project-infra/project-infra-periodics.yaml`.
+   Each bot comment ends with the real slash command that triggers the step.
+2. Prow's `lifecycle` plugin
+   ([`pkg/plugins/lifecycle/lifecycle.go`](https://github.com/kubernetes-sigs/prow/blob/main/pkg/plugins/lifecycle/lifecycle.go)),
+   enabled for the entire org in
+   `kubevirt.io/project-infra/github/ci/prow-deploy/kustom/base/configs/current/plugins/plugins.yaml`.
+   It parses those bot commands and all manual lifecycle commands.
+
+### Automatic transitions (applied by kubevirt-bot)
+
+| Object | Transition      | Inactivity | Bot command          |
+| ------ | --------------- | ---------- | -------------------- |
+| issue  | fresh → stale   | 90 days    | `/lifecycle stale`   |
+| issue  | stale → rotten  | +30 days   | `/lifecycle rotten`  |
+| issue  | rotten → closed | +30 days   | `/close`             |
+| PR     | fresh → stale   | 45 days    | `/lifecycle stale`   |
+| PR     | stale → rotten  | +14 days   | `/lifecycle rotten`  |
+| PR     | rotten → closed | +7 days    | `/close`             |
+
+- The automation skips anything labeled `lifecycle/frozen` — the only
+  exemption. `lifecycle/active` does not protect an item: adding a state label
+  replaces any other lifecycle label already present (they are mutually
+  exclusive). `/lifecycle frozen` is rejected on PRs, so PRs have no exemption
+  label.
+- "Inactivity" is the GitHub update time: any comment or label change resets
+  the countdown — including the bot's own marking comment. A reply therefore
+  delays the next transition but never removes a label.
+- Each hourly run processes at most 10 items (`--ceiling=10`), so transitions
+  can lag on backlogs.
+
+### Manual commands
+
+Post commands as a **new** comment (edits are ignored); each command must be
+the only text on its line (matching is case-insensitive). Anyone can add and
+remove lifecycle labels; `/close` and `/reopen` are restricted to the author
+and repository collaborators.
+
+| Command                        | Effect                                      |
+| ------------------------------ | ------------------------------------------- |
+| `/remove-lifecycle stale`      | clears `lifecycle/stale` (bot's suggestion) |
+| `/remove-lifecycle rotten`     | clears `lifecycle/rotten`                   |
+| `/lifecycle frozen`            | exempts an issue from the automation        |
+| `/lifecycle active`            | marks the item as actively worked on        |
+| `/lifecycle stale`             | adds the stale label manually               |
+| `/lifecycle rotten`            | adds the rotten label manually              |
+| `/close`, `/close not-planned` | closes (author and collaborators)           |
+| `/reopen`                      | reopens (author and collaborators)          |
+
+Removal resets the inactivity clock but gives no lasting protection: the item
+goes stale again after another full idle period (90 days for issues, 45 for
+PRs) unless activity continues or the issue is frozen.
+
+Evidence: [community#454](https://github.com/kubevirt/community/issues/454)
+kept `lifecycle/stale` for four days after a member commented on it (comments
+do not clear labels), and the label disappeared within moments after a
+`/remove-lifecycle stale`
+[comment](https://github.com/kubevirt/community/issues/454#issuecomment-7621555232).
+
 ## ProwJob Status States (from prow source `prowjobs/v1/types.go`)
 
 - **scheduling**: Job created, waiting to be scheduled.

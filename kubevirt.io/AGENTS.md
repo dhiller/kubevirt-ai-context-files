@@ -33,6 +33,16 @@ use `/sig control-plane` when tagging GitHub issues, not `/sig operator`.
 
 Authoritative source: `project-infra/github/ci/prow-deploy/files/labels.yaml`
 
+### Issue and PR Lifecycle Labels
+
+`lifecycle/stale`, `lifecycle/rotten` and `lifecycle/frozen` are managed by
+Prow: hourly bot jobs mark inactive items stale → rotten → closed (issues:
+90d +30d +30d; PRs: 45d +14d +7d). Plain comments never clear a label — post
+`/remove-lifecycle stale` as a new comment (or `/lifecycle frozen` to exempt
+an issue). See
+[Issue and PR Lifecycle Labels](../.agents/references/prow-knowledge.md#issue-and-pr-lifecycle-labels-stale-rotten-frozen)
+for the full reference.
+
 ### Clustered Failures
 
 A **clustered failure** is defined as a failure that occurs more than five times.
