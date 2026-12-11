@@ -10,16 +10,32 @@ different values:
 
 | Field        | Default              |
 | ------------ | -------------------- |
-| Component    | Upstream CI Platform |
+| Project      | CNV                  |
+| Issue type   | Task                 |
+| Components   | Upstream CI Platform |
 | Label        | operations           |
 | Story points | 5                    |
 | Priority     | Major                |
 | Severity     | Moderate             |
+| Sprint       | see note below       |
 
 Include the defaults in the creation preview; do not apply them silently.
 Story points are a proposed default, not an independently established estimate.
-Do not infer other defaults, such as project, issue type, assignee, or parent,
-from this table. Resolve missing context before asking for confirmation.
+Project `CNV` and issue type `Task` have been verified on the Red Hat Jira site:
+`Task` exists in CNV, and CNV has an `Upstream CI Platform` component.
+In CNV's Task create metadata the components field is named `Components`
+(plural, fieldId `components`); `Component` (singular) is rejected when set
+via a field list on `createJiraIssue`. Values resolve by component name, e.g.
+`{ "name": "Components", "value": [{ "name": "Upstream CI Platform" }] }`.
+Sprint: assign the sprint the team's recent issues use. Resolve it at
+creation time — read the Sprint field (`customfield_10020`) from recent CNV
+issues by the same user (e.g. CNV-101832) and take the entry with
+`state: "active"`; the sprint name and id rotate, so never hardcode them.
+The team's board is `UpstreamCI Platform` (id 690). Prefer a numeric
+sprint id when assigning; `createJiraIssue` accepts `assignToSprint`, or
+use `manageJiraSprint` with action `addIssues` on an existing issue.
+Do not infer other defaults, such as assignee or parent, from this table.
+Resolve missing context before asking for confirmation.
 
 Verify that the destination project supports the requested component and field
 values. Resolve custom fields, including story points and severity, using that
