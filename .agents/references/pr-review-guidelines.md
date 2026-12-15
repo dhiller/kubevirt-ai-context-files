@@ -5,6 +5,13 @@
 When approving PRs, keep comments sparse and concise. Thank the author with an emoji medal. Focus on brief
 acknowledgment and essential notes only.
 
+## External Contributor PRs
+
+When the PR author is not a kubevirt org member, also follow
+[External Contributor PR Review](external-pr-review.md): review the full diff
+before triggering CI, verify every author claim against the code, and rule out
+the attack vectors associated with untrusted and AI-generated contributions.
+
 ## Prepare PR Orientation
 
 Before detailed review, prepare the briefing and full linked walkthrough required

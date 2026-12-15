@@ -187,6 +187,7 @@ Follow [.agents/references/markdown-guidelines.md](.agents/references/markdown-g
 - [.agents/references/pr-guidelines.md](.agents/references/pr-guidelines.md) — PR descriptions, Jira sync, Gemini reviews
 - [.agents/references/jira-guidelines.md](.agents/references/jira-guidelines.md) — issue creation defaults, change previews, user confirmation, and preservation of existing values
 - [.agents/references/pr-review-guidelines.md](.agents/references/pr-review-guidelines.md) — PR review process, nit vs error classification, Go review standards
+- [.agents/references/external-pr-review.md](.agents/references/external-pr-review.md) — external contributor PRs: prow trust boundaries, threat model, AI-generated-contribution verification, escalation
 - [.agents/references/pr-navigation-guide.md](.agents/references/pr-navigation-guide.md) — proactive PR orientation, linked code routes, prepared walkthroughs, and evidence gaps
 - [.agents/references/git-workflow-details.md](.agents/references/git-workflow-details.md) — branching, remotes, validation, worktrees, test coverage
 - [.agents/references/directory-summaries.md](.agents/references/directory-summaries.md) — subdirectory/org descriptions
