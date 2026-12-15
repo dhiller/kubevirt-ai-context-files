@@ -41,6 +41,8 @@ scope, least privilege, traceability, validation, bounded autonomy, and recovery
 without replacing the design/test and publication approval gates below.
 Start with its [proportionality check](.agents/references/agentic-development-lifecycle.md#choose-proportionate-effort)
 to bound effort; ask only about consequential unresolved trade-offs.
+Before starting an investigation, run the [data-freshness check](.agents/references/data-freshness.md)
+to surface stale local data and propose updates.
 
 ## Design-First Development
 
@@ -180,6 +182,7 @@ Follow [.agents/references/markdown-guidelines.md](.agents/references/markdown-g
 ## Reference Files
 
 - [.agents/references/agentic-development-lifecycle.md](.agents/references/agentic-development-lifecycle.md) — agent scope, least privilege, traceability, validation, autonomy, and recovery
+- [.agents/references/data-freshness.md](.agents/references/data-freshness.md) — pre-investigation staleness detection, freshness report, and update proposals
 - [.agents/references/design-first-workflow.md](.agents/references/design-first-workflow.md) — risk-based design and test gates, contracts, and approval scope
 - [.agents/references/documentation-guidelines.md](.agents/references/documentation-guidelines.md) — documentation-first approach, thin entry points, extraction, and reachability checks
 - [.agents/references/file-header-guidelines.md](.agents/references/file-header-guidelines.md) — header policy discovery, yearless KubeVirt fallback, complete Apache 2.0 notice, and preservation checks

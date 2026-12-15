@@ -45,6 +45,9 @@ Before making changes:
 
 - Read applicable `AGENTS.md` files, relevant skills, and canonical project
   documentation. Inspect the working-tree status and preserve existing work.
+- For investigations, run the [data-freshness check](data-freshness.md) before
+  drawing conclusions: report stale inputs and propose updates instead of
+  refreshing silently.
 - Identify the human requester, requested outcome, acceptance criteria, affected
   repositories and environments, and explicit non-goals.
 - State the risk classification and validation plan. Use the lightweight or gated
