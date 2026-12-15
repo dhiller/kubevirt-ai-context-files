@@ -1,0 +1,11 @@
+# Runtime configuration for the kubernetes MCP server
+# (containers/kubernetes-mcp-server, npm package kubernetes-mcp-server).
+#
+# Referenced by .mcp.json (Claude Code) and the OpenCode global config
+# (~/.config/opencode/opencode.jsonc in the dotfiles).
+#
+# Replaces the --read-only CLI flag that upstream removed: runtime settings are
+# TOML-only since v0.2. Best-effort guardrail: only tools annotated
+# readOnlyHint=true are registered. The real access boundary is the RBAC of the
+# kubeconfig identity the server authenticates as.
+read_only = true

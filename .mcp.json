@@ -2,7 +2,12 @@
   "mcpServers": {
     "kubernetes": {
       "command": "npx",
-      "args": ["-y", "kubernetes-mcp-server@latest", "--read-only"]
+      "args": [
+        "-y",
+        "kubernetes-mcp-server@latest",
+        "--config",
+        "/home/dhiller/Projects/github.com/kubernetes-mcp-server.toml"
+      ]
     }
   }
 }

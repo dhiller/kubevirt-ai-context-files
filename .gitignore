@@ -9,6 +9,7 @@
 !CLAUDE.md
 !GEMINI.md
 !.mcp.json
+!kubernetes-mcp-server.toml
 !kilo.json
 
 # Shared agent reference docs and skills
