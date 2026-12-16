@@ -58,17 +58,21 @@ attribution. Preserve attribution belonging to human contributors.
 This trailer does not replace a required DCO `Signed-off-by:` trailer.
 Follow the repository's DCO requirements separately.
 
-## No Issue/PR References in Commit Messages
+## No GitHub Issue/PR References in Commit Messages
 
 This is a local workflow rule, not a claim about every repository's policy.
 
-Do not include issue or pull-request references anywhere in commit messages,
-including the subject, body, and trailers. This includes shorthand references
-such as `#123` or `owner/repo#123`, issue/PR URLs, and closing phrases such as
-`Fixes #123`.
+Do not include references targeting GitHub issues or pull requests anywhere
+in commit messages, including the subject, body, and trailers. This includes
+shorthand references such as `#123` or `owner/repo#123`, GitHub issue or PR
+URLs, and closing phrases such as `Fixes #123`.
 
 Put these references in the PR description instead. Neutral wording such as
 `Related to #123` is also prohibited in commit messages.
+
+References to other issue trackers, such as internal Jira issues, are not
+covered by this rule; follow any repository-specific requirements that apply
+to them.
 
 Conventional Commit types such as `fix:` remain valid.
 

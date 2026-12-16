@@ -4,7 +4,7 @@ Behavioral rules derived from user corrections. Follow these to avoid repeating 
 
 ## No Issue/PR References in Commit Messages
 
-Follow the canonical [commit reference policy](conventional-commits.md#no-issuepr-references-in-commit-messages).
+Follow the canonical [commit reference policy](conventional-commits.md#no-github-issuepr-references-in-commit-messages).
 
 ## Trigger Tests in a Single Comment
 
