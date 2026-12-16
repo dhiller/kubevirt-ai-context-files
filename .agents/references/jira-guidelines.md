@@ -75,3 +75,14 @@ Do not offer to upload local guidelines or agent configuration to Atlassian
 Artifacts. In particular, avoid asking "Would you like the guideline uploaded to
 Atlassian Artifacts?" after a local documentation change. Keep these files local
 unless the user explicitly requests publication or an upload.
+
+## Known Site Quirks
+
+Verified on the Red Hat Jira site (2026-12-12):
+
+- `createJiraIssue` silently drops the `Components` value: the create response
+  resolves the field name, but nothing saves. Always verify components with a
+  read-back after creation and fix them with `editJiraIssue`.
+- CNV priorities are `Blocker`, `Critical`, `Major`, `Normal`, `Minor`,
+  `Undefined` — there is no `High`. When a requested priority does not exist,
+  confirm the nearest tier with the user instead of silently substituting.

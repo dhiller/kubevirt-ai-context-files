@@ -13,6 +13,9 @@
 !kilo.json
 
 # Shared agent reference docs and skills
+# Security-sensitive detail (exposure inventories, attack narratives) stays in
+# the internal tracker, never in these whitelisted paths — see
+# .agents/references/ci-security-reviews.md
 !.agents/
 !.agents/references/
 !.agents/references/**

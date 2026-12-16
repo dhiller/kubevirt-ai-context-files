@@ -56,6 +56,24 @@ future pushes auto-test. On these repos a published GitHub Approve review acts
 as `/lgtm` (`review_acts_as_lgtm: true`), so publishing an Approve review on an
 untrusted PR starts eligible presubmits just like `/lgtm`.
 
+Which lanes a trigger reaches matters as much as who triggers them:
+
+- Auto-triggering presubmits (`always_run: true` or `run_if_changed`) start on
+  `/lgtm`/Approve or `/test all`; manually-triggered ones (`always_run: false`
+  with no file filters) start only on an explicit `/test {lane}` (or, for
+  required manual jobs, `/test-manual-required`) — `/test all` cannot reach
+  them. On `kubevirt/kubevirt` most lanes are manual-only (as of
+  2026-12-12: 16 auto, 6 `run_if_changed`, ~42 manual-only, 32 optional), and
+  the manual set includes lanes that run with cluster kubeconfigs and push
+  credentials mounted. Read the lane's job spec under
+  `project-infra/github/ci/prow-deploy/files/jobs/` before triggering it.
+- `kubevirt/kubevirt` `main` additionally sets
+  `require_manually_triggered_jobs: true` (branch-protection section of the
+  Prow `config.yaml`): non-optional manual jobs are required merge contexts.
+- `kubevirt-renovate[bot]` is a trusted app on `cluster-network-addons-operator`,
+  `kubevirt-tekton-tasks`, `ssp-operator`, `virt-import`, `virt-template`, and
+  `vm-console-proxy`: its PRs auto-test without human action.
+
 Consequences for reviewers:
 
 - **Review before you run anything, with permission.** Triggering CI — `/test`,
@@ -270,3 +288,5 @@ Urgency from the author is a red flag, never a reason to skip a step.
 - Prow trigger plugin sources: `pull-request.go`, `config.go` in
   [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/tree/main/pkg/plugins/trigger);
   verify against the deployed Prow revision if observed behavior differs.
+- [CI security reviews](ci-security-reviews.md) — pointers to the CI
+  secret-retrieval security review plans and re-verification recipes.

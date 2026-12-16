@@ -196,6 +196,8 @@ Follow [.agents/references/markdown-guidelines.md](.agents/references/markdown-g
 - [.agents/references/directory-summaries.md](.agents/references/directory-summaries.md) — subdirectory/org descriptions
 - [.agents/references/feedback-rules.md](.agents/references/feedback-rules.md) — behavioral rules from user corrections
 - [.agents/references/prow-knowledge.md](.agents/references/prow-knowledge.md) — Prow approve plugin, CI triggering, job states
+- [.agents/references/ci-security-reviews.md](.agents/references/ci-security-reviews.md) — CI secret-retrieval security review pointers, re-verification recipes, and sensitivity rules
 - [.agents/references/review-handling.md](.agents/references/review-handling.md) — addressing PR review comments: reply, resolve, common fix patterns
 - [.agents/references/golangci-lint-failures.md](.agents/references/golangci-lint-failures.md) — fixing lint errors properly: global config, error semantics, anti-patterns
+- [.agents/references/kubevirt-development-workflow.md](.agents/references/kubevirt-development-workflow.md) — kubevirt/kubevirt test execution, e2e workflow, pre-PR validation, and local environment gotchas
 - [.agents/references/markdown-guidelines.md](.agents/references/markdown-guidelines.md) - readable Markdown source, table alignment, formatter selection, and validation
