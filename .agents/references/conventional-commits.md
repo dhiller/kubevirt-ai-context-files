@@ -33,10 +33,14 @@ All commit messages MUST follow the [Conventional Commits specification](https:/
 
 ## AI Agent Trailer
 
-AI-assisted commits must include exactly one `Assisted-by:` trailer in the footer:
+AI-assisted commits must include exactly one `Assisted-by:` trailer in the footer.
+Use the same ident format as the `Signed-off-by` trailer that
+`git commit --signoff` generates (`Name <email>`): the agent name and model
+version take the place of the name, followed by the attribution email in angle
+brackets.
 
 ```text
-Assisted-by: <Agent Name> <Model Version> <email>
+Assisted-by: OpenCode GLM-5.3 <noreply@z.ai>
 ```
 
 Use the actual agent name and model version. Do not guess these values; resolve
