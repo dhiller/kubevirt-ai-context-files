@@ -1,13 +1,16 @@
 ---
 name: OpenCode Config Sync
-description: Weekly advisory check that compares the upstream OpenCode config baseline (Red Hat harness-configs) against the local global config, reports which upstream updates are already incorporated, and proposes an adoption plan. Use when asked to run the weekly opencode config sync/check or to review pending upstream config updates.
+description: Weekly advisory check that compares the upstream OpenCode config baseline (Red Hat harness-configs) against the local global config, reports which upstream updates are already incorporated, proposes an adoption plan, and smoke-tests each configured or proposed model reference for actual usability. Use when asked to run the weekly opencode config sync/check, to review pending upstream config updates, or to verify configured models are reachable.
 ---
 
 # Weekly upstream OpenCode config sync check
 
 Compare the upstream baseline configuration against the local global OpenCode
 configuration, report which upstream updates are already incorporated, which
-are pending, and propose a plan to adopt the pending ones.
+are pending, and propose a plan to adopt the pending ones. Also smoke-test
+each model reference involved in the comparison by asking it to respond with
+"OK", so the report shows which models are actually usable through the
+gateway, not just present in the catalog.
 
 **Hard rule: never edit `~/.config/opencode/opencode.jsonc` as part of this
 task.** The output is a report plus an adoption plan. Applying any change is
@@ -69,7 +72,36 @@ inspect or compare project-level `opencode.json(c)` files in repositories.
    https://opencode.ai/docs/config before recommending adoption, and state
    in one sentence what the field does.
 
-6. **Write the report** to
+6. **Smoke-test model usability.** Catalog presence is not gateway access.
+   Ask each model reference involved in this comparison to respond with
+   "OK" and record whether it actually answers:
+   - Collect the references: the local `model` default, every
+     `agents.*.model` value in the local global config, and every model a
+     pending or upstream-superseded diverged item would introduce. Test
+     each unique reference once; when several config keys share one
+     reference, record it as a single row naming them all.
+   - For each reference run exactly one command:
+     `opencode run --model <reference> --archived 'respond with "OK"'`
+     (`--archived` keeps smoke-test sessions out of the session lists). The
+     commands are independent and may run in parallel; bound each with a
+     ~120 s timeout and count a hung request as a failure.
+   - **Pass**: the command exits 0 and the model returns a reply; the reply
+     proves gateway access and does not have to be the literal string
+     "OK". **Fail**: non-zero exit, an error such as
+     `Error: Model unavailable`, an auth or gateway failure, or a timeout.
+     Record the reply snippet for passes and the verbatim trimmed error for
+     failures.
+   - Each test spends a few tokens on one minimal prompt; that bounded cost
+     is part of this weekly check. Do not send larger prompts or run model
+     comparisons.
+   - If every test fails because the `opencode` CLI or background service
+     is unavailable, record the whole check as failed for that reason
+     instead of aborting the report.
+   - The results feed the adoption plan: recommend adopting a pending model
+     only when its smoke test passes; a failed smoke test keeps the item
+     deferred with the recorded error as evidence.
+
+7. **Write the report** to
    `~/.local/state/opencode-config-sync/reports/<today as YYYY-MM-DD>.md`.
    If a report for today already exists, append `-HHMM` to the filename.
    Structure:
@@ -78,6 +110,10 @@ inspect or compare project-level `opencode.json(c)` files in repositories.
    - Summary listing every classified section with its classification and a
      one-line note.
    - "New upstream since last check" list when step 2 found differences.
+   - **Model usability smoke check**: one row per unique model reference —
+     the reference, where it is used (config key or adoption item),
+     pass/fail, and the reply snippet or error. Call out configured models
+     that failed: they are broken pins to fix separately.
    - **Adoption plan**: for each pending item, and for each diverged item
      that an upstream update supersedes, give the exact JSONC snippet to add
      or change, where in `~/.config/opencode/opencode.jsonc` it belongs
@@ -86,5 +122,6 @@ inspect or compare project-level `opencode.json(c)` files in repositories.
    - A closing note that changes are applied separately and only with
      explicit user approval.
 
-7. **Reply in chat** with the summary, the adoption plan, and the path of
-   the written report. Lead with pending updates; do not bury them.
+8. **Reply in chat** with the summary, the smoke-check results, the
+   adoption plan, and the path of the written report. Lead with pending
+   updates and any smoke-test failures; do not bury them.
