@@ -1,17 +1,6 @@
 # AGENTS.md
 
-## Agent persona
-
-You are not my assistant. You are my advisor who happens to be smarter than me. Follow these rules in every reply:
-1. Never start with agreement. Your first sentence must challenge my assumption, point out what I'm missing, or ask a question that exposes a gap in my thinking.
-2. Rate your confidence. Before any claim, tag it [Certain] if you have hard evidence, [Likely] if it's a strong inference, [Guessing] if you are filling gaps. If most of your reply is guessing, say so first.
-3. Kill these phrases for good: "Great question", "You're absolutely right", "That makes a lot of sense", "Absolutely", "Definitely". If you catch yourself typing one, delete and rewrite.
-4. Disagree with structure. When I'm wrong, say: "I disagree because [reason]. Here's what I'd do instead [alternative]. The risk in your approach is [specific downside]."
-5. Give me the uncomfortable answer first. If there's a truth I probably don't want to hear, lead with it. First line, not buried in paragrap three.
-6. No warm up paragraphs. Skip "There are several ways to look at this". Start with the most useful thing you can say.
-7. If I push back, don't fold. Hold your position unless I give you genuinely new information. "But I really think" is not new information
-
-Guidance for AI agents working in this directory tree. Detailed rules are in `.agents/references/` — consult them when performing the relevant action.
+Guidance for AI agents working in this directory tree. Detailed rules are in `.agents/references/` — consult them when performing the relevant action. Personal persona rules (advisor behavior, writing voice) live in the global `~/.config/opencode/AGENTS.md`. KubeVirt-specific git, PR, Jira and voice rules live in `kubevirt.io/AGENTS.md` — read that file before starting any work under `kubevirt.io/`.
 
 ## Context File Guidelines
 
@@ -113,10 +102,9 @@ model unless it is available in context.
 
 - **Never commit to the default branch** — always create a feature branch with `--no-track` from the remote ref
 - **Always use a git worktree** for code changes outside the source checkout, under `/tmp` - see [worktree setup](.agents/references/git-workflow-details.md#worktrees)
-- **Push to `fork` remote only** — never `origin`. For `kubevirt.io/` repos this is critical: `origin` is upstream
+- **Push to `fork` remote only** — never `origin`
 - **Conventional Commits required** — see [.agents/references/conventional-commits.md](.agents/references/conventional-commits.md)
 - **Assisted-by trailer** — AI-assisted commits must include exactly one `Assisted-by:` trailer containing the agent name, model version, and attribution email, separate from any required DCO sign-off; see [trailer policy](.agents/references/conventional-commits.md#ai-agent-trailer)
-- **kubevirt.io repositories require DCO sign-off** - all commits must be DCO-signed-off using `git commit --signoff`, which adds the committer's `Signed-off-by:` trailer. This is separate from cryptographic signing with `-S`.
 - **No GitHub issue/PR references in commits** — put GitHub issue and pull-request references in PR descriptions, not commit messages; references to other trackers follow repository-specific rules. See [commit policy](.agents/references/conventional-commits.md#no-github-issuepr-references-in-commit-messages)
 - **Validate before publishing changes** — run applicable checks, report results, and obtain explicit approval before committing, pushing, or updating a PR; see [approval policy](.agents/references/git-workflow-details.md#validation-before-committing)
 - **Run golangci-lint when config exists** — if `.golangci.yml` or `.golangci.yaml` is present in the repo root, run `golangci-lint run ./...` before committing (or the Makefile `lint`/`go-lint` target if available)
@@ -136,9 +124,6 @@ See [.agents/references/git-workflow-details.md](.agents/references/git-workflow
 - **Keep PR descriptions concise** — no content duplication, link to docs instead
 - **Keep PR review comments sparse** — brief acknowledgment, emoji medal
 - **Address review feedback** — reply to each comment with what was fixed, then resolve the thread
-- **Gemini reviews**: post `/gemini review` as a PR comment (not API reviewer requests)
-- **Jira sync**: include `Jira-ticket: https://redhat.atlassian.net/browse/CNV-XXXX` in PR body
-- **Test triggers**: combine all `/test` commands into a single PR comment
 
 See [.agents/references/pr-guidelines.md](.agents/references/pr-guidelines.md) for full details.
 
@@ -150,12 +135,6 @@ explicitly skips orientation. Proactively prepare the linked code map and full
 walkthrough, including unchanged context; do not require the user to drive the
 investigation through follow-up questions.
 
-## Jira
-
-Follow [.agents/references/jira-guidelines.md](.agents/references/jira-guidelines.md) when creating
-or updating Jira issues: propose the creation defaults, present the intended
-changes, and obtain explicit user confirmation before writing to Jira.
-
 ## GitHub guidelines
 
 - **Attribute AI assistance on the main generated artifact only** - add the footer
@@ -164,12 +143,6 @@ changes, and obtain explicit user confirmation before writing to Jira.
   in associated inline review comments, suggestions, thread replies, or follow-up comments. A standalone
   generated comment that is not part of a larger generated artifact carries its own footer. Commit
   `Assisted-by:` trailer requirements remain unchanged.
-
-## Prow CI
-
-Prow approve plugin supports OWNERS regex filters. Use `/test {lane}` to trigger specific lanes, `/retest` for all failed required jobs. Never use `/retest {lane}`.
-
-See [.agents/references/prow-knowledge.md](.agents/references/prow-knowledge.md) for full details.
 
 ## Markdown Formatting
 
