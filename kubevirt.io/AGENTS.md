@@ -18,7 +18,7 @@ For general workflow rules (branching, conventional commits, draft PRs, git remo
 
 - **Push to `fork` remote only** — in these repositories `origin` is upstream
 - **DCO sign-off required** — all commits must be DCO-signed-off using `git commit --signoff`, which adds the committer's `Signed-off-by:` trailer. This is separate from cryptographic signing with `-S`.
-- **Gemini reviews**: post `/gemini review` as a PR comment (not API reviewer requests)
+- **CodeRabbit reviews**: post `@coderabbitai review` (or `@coderabbitai full review` for a from-scratch pass) as a PR comment (not API reviewer requests). CodeRabbit reviews new PRs and pushes automatically; see [pr-guidelines.md](../.agents/references/pr-guidelines.md#requesting-coderabbit-reviews) for command details.
 - **Jira sync**: include `Jira-ticket: https://redhat.atlassian.net/browse/CNV-XXXX` in PR body
 - **Test triggers**: combine all `/test` commands into a single PR comment
 - **Prow CI**: the approve plugin supports OWNERS regex filters. Use `/test {lane}` to trigger specific lanes, `/retest` for all failed required jobs. Never use `/retest {lane}`. See [prow-knowledge.md](../.agents/references/prow-knowledge.md) for full details.

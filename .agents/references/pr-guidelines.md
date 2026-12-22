@@ -88,12 +88,14 @@ Jira-ticket: https://redhat.atlassian.net/browse/CNV-XXXX
 
 ## Addressing Review Comments
 
-When working on a PR with existing review comments (Gemini Code Assist, human reviewers, or other bots), check for unaddressed comments. Offer to address them on the user's behalf.
+When working on a PR with existing review comments (CodeRabbit, human reviewers, or other bots), check for unaddressed comments. Offer to address them on the user's behalf.
 
 See [review-handling.md](review-handling.md) for the full workflow: fetching comments, replying, resolving threads, and common fix patterns.
 
-## Requesting Gemini Reviews
+## Requesting CodeRabbit Reviews
 
-Use `/gemini review` as a PR comment to request a review from Gemini Code Assist. Do not use the GitHub API reviewer request mechanism.
+Use `@coderabbitai review` as a PR comment to request an incremental review from CodeRabbit (the commits since its last review); use `@coderabbitai full review` to re-review every file from scratch. Do not use the GitHub API reviewer request mechanism.
 
-**Why:** The `/gemini review` slash command is the supported trigger. API reviewer requests don't reliably start the review.
+**Why:** The `@coderabbitai` comment commands are the supported trigger — CodeRabbit is a GitHub App, not a requestable reviewer. It reviews new PRs and new pushes automatically by default; the comment commands are for on-demand passes.
+
+The command must be alone on its line as plain text (commands inside code blocks are ignored), and each comment runs at most one command. Related commands: `@coderabbitai resolve` resolves all of CodeRabbit's review threads on the PR; `@coderabbitai pause`/`resume` stop and restart automatic reviews.

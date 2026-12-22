@@ -1,6 +1,6 @@
 # Handling PR Review Comments
 
-How to address review comments (from Gemini Code Assist, human reviewers, or other bots) on a pull request.
+How to address review comments (from CodeRabbit, human reviewers, or other bots) on a pull request.
 
 ## Workflow
 
@@ -11,7 +11,7 @@ How to address review comments (from Gemini Code Assist, human reviewers, or oth
 5. **Commit and push** — publish only the approved changes. A single commit addressing all review feedback is preferred over one commit per comment.
 6. **Reply to addressed comments** — explain what was done and include the commit SHA for traceability.
 7. **Resolve addressed threads** — after replying, resolve only threads whose concerns have actually been addressed.
-8. **Request a new review** — once all threads are addressed and resolved, ask the reviewer for another pass. For Gemini Code Assist, post `/gemini review` as a PR comment. For human reviewers, use `gh pr edit --add-reviewer {user}` or ask the user whether to re-request review.
+8. **Request a new review** — once all threads are addressed and resolved, ask the reviewer for another pass. For CodeRabbit, post `@coderabbitai review` (or `@coderabbitai full review` for a from-scratch pass) as a PR comment. For human reviewers, comment `/cc @{user}` (see the [Prow command preference](prow-knowledge.md#prefer-prow-commands-over-gh)) or ask the user whether to re-request review.
 
 ## Fetching Comments
 

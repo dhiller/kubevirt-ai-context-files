@@ -16,21 +16,11 @@ When triggering multiple test lanes on a PR (e.g., `/test pull-kubevirt-e2e-...`
 
 ## Review Command
 
-When user requests to ask for a review, first check which code assist is active - usually it's one of 
-* Gemini Code Assist or
-* CodeRabbit
+Always use `@coderabbitai review` as a PR comment to request a review from CodeRabbit. Do not use the GitHub API to add/remove requested reviewers.
 
-### Gemini Code Assist
+**Why:** The `@coderabbitai` comment command is the supported way to trigger CodeRabbit reviews. The API reviewer request mechanism doesn't work — CodeRabbit is a GitHub App, not a requestable reviewer.
 
-Always use `/gemini review` as a PR comment to request a review from Gemini Code Assist. Do not use the GitHub API to add/remove requested reviewers.
-
-**Why:** The `/gemini review` slash command is the supported way to trigger Gemini Code Assist reviews. Using the API reviewer request mechanism doesn't reliably trigger the review.
-
-**How to apply:** When the user asks to request a Gemini review on a PR, post a comment with `/gemini review` via `gh pr comment`.
-
-### CodeRabbit
-
-To request a review use `@coderabbitai review` as a PR comment.
+**How to apply:** When the user asks to request a review on a PR, post a comment with `@coderabbitai review` via `gh pr comment`. Use `@coderabbitai full review` for a from-scratch pass; see [pr-guidelines.md](pr-guidelines.md#requesting-coderabbit-reviews) for command details.
 
 ## Keep toolchain Directive When Bumping Go
 
