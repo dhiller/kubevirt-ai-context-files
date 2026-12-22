@@ -124,6 +124,7 @@ See [.agents/references/git-workflow-details.md](.agents/references/git-workflow
 - **Keep PR descriptions concise** — no content duplication, link to docs instead
 - **Keep PR review comments sparse** — brief acknowledgment, emoji medal
 - **Address review feedback** — reply to each comment with what was fixed, then resolve the thread
+- **Prefer Prow commands over `gh`** — when a change is doable via a Prow command, comment it instead of using `gh`; e.g. `/cc`/`/uncc` to add or remove reviewers. See [Prow knowledge](.agents/references/prow-knowledge.md#prefer-prow-commands-over-gh)
 
 See [.agents/references/pr-guidelines.md](.agents/references/pr-guidelines.md) for full details.
 

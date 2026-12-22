@@ -1,5 +1,19 @@
 # Prow Knowledge
 
+## Prefer Prow Commands over `gh`
+
+Whenever a change on a PR or issue is doable via a Prow command, do it via that
+Prow command, posted as a comment on the PR or issue — do not use `gh` or the
+GitHub API. Prow commands run through the project's plugins, keep the action
+visible as an audit trail, and stay consistent with the bot automation.
+
+- **Add reviewers:** comment `/cc @user1 @user2`, not `gh pr edit --add-reviewer`
+- **Remove reviewers:** comment `/uncc @user1`, not `gh pr edit --remove-reviewer`
+
+Without arguments, `/cc` adds the commenter as a reviewer and `/uncc` removes
+them. As with all Prow commands, edits are ignored: post a new comment with the
+command alone on its line.
+
 ## Approve Plugin and OWNERS File Filters
 
 The Prow approve plugin supports regex filters in OWNERS files. Fixed in [PR #29970](https://github.com/kubernetes/test-infra/pull/29970) (merged and deployed as `v20240517-ea10bd814`), resolving [issue #7690](https://github.com/kubernetes/test-infra/issues/7690).
