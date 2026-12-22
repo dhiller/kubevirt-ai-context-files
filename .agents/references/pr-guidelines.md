@@ -74,6 +74,11 @@ See [README.md](path/to/README.md) for detailed usage and examples.
 - #123 - Related PR
 ```
 
+## Code Quality
+
+Code in a PR must pass the [code quality principles](code-quality-principles.md): correct, understandable,
+and minimal — the smallest change that satisfies the requirement, nothing more.
+
 ## PR Reviews
 
 See [pr-review-guidelines.md](pr-review-guidelines.md) for full review guidelines.

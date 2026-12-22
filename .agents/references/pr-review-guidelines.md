@@ -5,6 +5,9 @@
 When approving PRs, keep comments sparse and concise. Thank the author with an emoji medal. Focus on brief
 acknowledgment and essential notes only.
 
+Hold reviewed code to the [code quality principles](code-quality-principles.md): correct, understandable,
+economical — in that priority order.
+
 ## External Contributor PRs
 
 When the PR author is not a kubevirt org member, also follow
@@ -81,7 +84,7 @@ When reviewing Go code, hold it to idiomatic Go standards:
 - **Package design** — no circular dependencies, no `package utils` or `package common` grab-bags. Exported symbols
   should have doc comments.
 - **Simplicity** — prefer standard library over external dependencies. Flag unnecessary abstractions, premature
-  generics, or over-engineered patterns.
+  generics, or over-engineered patterns (see the [economy checklist](code-quality-principles.md#economy-checklist)).
 
 ### Go vendor/ and go.mod/go.sum changes
 

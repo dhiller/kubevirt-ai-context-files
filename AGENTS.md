@@ -117,6 +117,13 @@ model unless it is available in context.
 
 See [.agents/references/git-workflow-details.md](.agents/references/git-workflow-details.md) for full details.
 
+## Code Quality
+
+Follow [.agents/references/code-quality-principles.md](.agents/references/code-quality-principles.md)
+for code written or reviewed in pull requests. Priority order: **correct > understandable > economical** —
+behavior proven by tests, code a non-author can follow, and the smallest change that satisfies the
+requirement, nothing more.
+
 ## Pull Requests
 
 - **Always create PRs as drafts** (`gh pr create --draft`)
@@ -161,9 +168,10 @@ Follow [.agents/references/markdown-guidelines.md](.agents/references/markdown-g
 - [.agents/references/documentation-guidelines.md](.agents/references/documentation-guidelines.md) — documentation-first approach, thin entry points, extraction, and reachability checks
 - [.agents/references/file-header-guidelines.md](.agents/references/file-header-guidelines.md) — header policy discovery, yearless KubeVirt fallback, complete Apache 2.0 notice, and preservation checks
 - [.agents/references/conventional-commits.md](.agents/references/conventional-commits.md) — commit format, types, breaking changes, examples
-- [.agents/references/pr-guidelines.md](.agents/references/pr-guidelines.md) — PR descriptions, Jira sync, Gemini reviews
+- [.agents/references/pr-guidelines.md](.agents/references/pr-guidelines.md) — PR descriptions, Jira sync, CodeRabbit reviews
 - [.agents/references/jira-guidelines.md](.agents/references/jira-guidelines.md) — issue creation defaults, change previews, user confirmation, and preservation of existing values
 - [.agents/references/pr-review-guidelines.md](.agents/references/pr-review-guidelines.md) — PR review process, nit vs error classification, Go review standards
+- [.agents/references/code-quality-principles.md](.agents/references/code-quality-principles.md) — code quality bar for PRs: correct > understandable > economical, minimal change
 - [.agents/references/external-pr-review.md](.agents/references/external-pr-review.md) — external contributor PRs: prow trust boundaries, threat model, AI-generated-contribution verification, escalation
 - [.agents/references/pr-navigation-guide.md](.agents/references/pr-navigation-guide.md) — proactive PR orientation, linked code routes, prepared walkthroughs, and evidence gaps
 - [.agents/references/git-workflow-details.md](.agents/references/git-workflow-details.md) — branching, remotes, validation, worktrees, test coverage

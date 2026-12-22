@@ -123,3 +123,9 @@ return writeErr
 
 ### "Anti-pattern: operating on an open file by name"
 When the file is already open (e.g., from `os.CreateTemp`), use the existing file handle directly (`temp.Write(data)`) instead of reopening by path (`os.WriteFile(temp.Name(), data, perm)`).
+
+### "I don't understand this code"
+When a reviewer says they don't understand a piece of code, fix the code first: clarify it, restructure it, or
+rename things. If the code cannot be clarified, add a comment explaining *why* it exists. Only then explain in
+the reply — a reply helps one reviewer; clarifying the code helps every future reader (see the
+[code quality principles](code-quality-principles.md)).

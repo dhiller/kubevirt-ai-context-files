@@ -5,7 +5,8 @@
 This is the canonical local quality checklist for agent-written or modified
 tests. It supplements repository conventions and the
 [design-first test checkpoint](design-first-workflow.md#phase-2-tests--stop-for-approval);
-it is not a claim of upstream project policy.
+it is not a claim of upstream project policy. Tests are code: where an item
+here is silent, apply the [code quality principles](code-quality-principles.md).
 
 Before presenting tests for approval, evaluate every applicable item below.
 Treat an unmet item as a reason to revise the tests or explicitly discuss an
