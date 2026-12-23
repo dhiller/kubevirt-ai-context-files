@@ -124,6 +124,11 @@ for code written or reviewed in pull requests. Priority order: **correct > under
 behavior proven by tests, code a non-author can follow, and the smallest change that satisfies the
 requirement, nothing more.
 
+When writing or modifying tests, apply the
+[Test Writing Guidelines](.agents/references/test-writing-guidelines.md): readability
+checklist, misleading-pass checks, and the review evidence expected at the
+design-first test checkpoint.
+
 ## Pull Requests
 
 - **Always create PRs as drafts** (`gh pr create --draft`)
@@ -172,6 +177,7 @@ Follow [.agents/references/markdown-guidelines.md](.agents/references/markdown-g
 - [.agents/references/jira-guidelines.md](.agents/references/jira-guidelines.md) — issue creation defaults, change previews, user confirmation, and preservation of existing values
 - [.agents/references/pr-review-guidelines.md](.agents/references/pr-review-guidelines.md) — PR review process, nit vs error classification, Go review standards
 - [.agents/references/code-quality-principles.md](.agents/references/code-quality-principles.md) — code quality bar for PRs: correct > understandable > economical, minimal change
+- [.agents/references/test-writing-guidelines.md](.agents/references/test-writing-guidelines.md) — test readability checklist, misleading-pass checks, and review evidence at the test checkpoint
 - [.agents/references/external-pr-review.md](.agents/references/external-pr-review.md) — external contributor PRs: prow trust boundaries, threat model, AI-generated-contribution verification, escalation
 - [.agents/references/pr-navigation-guide.md](.agents/references/pr-navigation-guide.md) — proactive PR orientation, linked code routes, prepared walkthroughs, and evidence gaps
 - [.agents/references/git-workflow-details.md](.agents/references/git-workflow-details.md) — branching, remotes, validation, worktrees, test coverage
