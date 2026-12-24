@@ -100,6 +100,12 @@ model unless it is available in context.
 
 ## Git Guardrails
 
+- **Never commit to kubevirt-ai-context-files** — agents stage changes only
+  (`git add`, plus `git update-index --add --cacheinfo` to bootstrap TODO.md
+  inside embedded repos); never `git commit`, never `git push`. The owner
+  reviews the index and commits personally whenever needed. This applies to
+  this repository only — the nested kubevirt.io repos keep the workflow
+  below.
 - **Never commit to the default branch** — always create a feature branch with `--no-track` from the remote ref
 - **Always use a git worktree** for code changes outside the source checkout, under `/tmp` - see [worktree setup](.agents/references/git-workflow-details.md#worktrees)
 - **Push to `fork` remote only** — never `origin`
