@@ -32,6 +32,7 @@
 !.claude/skills/copy-lanes
 !.claude/skills/go-dev
 !.claude/skills/pending-reviews
+!.claude/skills/todo
 
 # kubevirt.io org-level agent context
 !kubevirt.io/
