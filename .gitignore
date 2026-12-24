@@ -38,18 +38,12 @@
 !kubevirt.io/AGENTS.md
 !kubevirt.io/CLAUDE.md
 !kubevirt.io/GEMINI.md
+!kubevirt.io/TODO.md
 !kubevirt.io/.gemini/
 !kubevirt.io/.gemini/settings.json
 !kubevirt.io/.gemini/skills/
 !kubevirt.io/.gemini/skills/*/
 !kubevirt.io/.gemini/skills/**/SKILL.md
-
-# Per-repo TODO lists for kubevirt.io repos (the repo checkouts carry
-# git-excluded symlinks; these files here are the tracked source)
-!todos/
-!todos/kubevirt.io/
-!todos/kubevirt.io/*/
-!todos/kubevirt.io/*/TODO.md
 
 # Keep Skyconqueror repositories and local context untracked
 /skyconqueror/
