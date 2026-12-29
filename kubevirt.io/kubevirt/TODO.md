@@ -6,3 +6,5 @@
 - [ ] Rewrite kubevirt#20381 title and description to match the minimal fix (https://github.com/kubevirt/kubevirt/pull/20381)
 
 ## Later
+
+- [ ] Read onsi's Ginkgo proposal on finer-grained shared resources and parallelism (Subsuites, Exclusive, Ordered deprecation): https://hackmd.io/@onsi/By32R9AfT

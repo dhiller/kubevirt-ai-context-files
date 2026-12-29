@@ -1,8 +1,8 @@
 ---
 name: todo
 description: Work with the TODO.md system under ~/Projects/github.com — find, read and update only the authoritative TODO.md files (those tracked by kubevirt-ai-context-files, plus the global dotfiles file), following the conventions and staging changes for the owner to commit.
-when_to_use: Use when the user asks to see, search, summarize or update todos, when planning work that should consult a repo's TODO.md, when adding, ticking or pruning todo items, or whenever a TODO.md lookup must not pick up vendor folders or untracked files.
-allowed-tools: Bash(git *)
+when_to_use: Use when the user asks to see, search, summarize or update todos, when planning work that should consult a repo's TODO.md, when adding, ticking or pruning todo items, whenever a TODO.md lookup must not pick up vendor folders or untracked files, or when the user asks for an aggregated "what do I need to do now" overview across TODO.md, GitHub issues and PRs, and the current Jira sprint.
+allowed-tools: Bash(git *), Bash(gh *)
 ---
 
 # TODO.md access
@@ -70,6 +70,63 @@ git -C ~/Projects/github.com update-index --add --cacheinfo 100644,<hash>,<path>
 A new file in a parent directory or at the tree root sits outside the embedded repos: whitelist it in `~/Projects/github.com/.gitignore` first (unignore the parent directory, then the file, matching the `!kubevirt.io/` / `!kubevirt.io/TODO.md` pattern), then `git add <path>`.
 
 Removing a file entirely: `git rm --cached <path>`, then delete the file.
+
+## Aggregated overview: everything that needs doing now
+
+Todo items come from more sources than TODO.md. On "what do I need to do now",
+"my todos", or any request for a prioritized overview, aggregate all of the
+following into one list sorted by priority descending.
+
+Sources and retrieval (all verified against the live sources):
+
+1. **TODO.md files** — the retrieval commands above; `## Now` items only for
+   the "now" view, `## Later` is excluded.
+2. **GitHub issues assigned to me**:
+   `gh search issues --assignee=@me --state=open --limit 50 --json repository,title,number,url,updatedAt,labels`
+3. **Pull requests I created**:
+   `gh search prs --author=@me --state=open --limit 50 --json repository,title,number,url,updatedAt,isDraft`
+4. **Pull requests I am pinged on** (review requests):
+   `gh search prs --review-requested=@me --state=open --draft=false --limit 50 --json repository,title,number,url,updatedAt,labels`
+   Apply the `pending-reviews` skill's filtering (drop `do-not-merge/*`,
+   `needs-rebase`, `wip`). `gh search prs --mentions=@me` also works but adds
+   bot noise — use only when mentions are explicitly asked for.
+5. **Jira issues of the current sprint**, via the Atlassian MCP (redhat.atlassian.net,
+   cloudId from `getAccessibleAtlassianResources`), `searchJiraIssuesUsingJql`
+   with
+   `project = CNV AND assignee = currentUser() AND sprint in openSprints() AND statusCategory != Done ORDER BY priority DESC`
+   and fields `summary, status, priority, updated`. CNV priorities are
+   Blocker, Critical, Major, Normal, Minor, Undefined — there is no High. If
+   no Atlassian MCP is configured in the session, say so and skip the source,
+   never guess it.
+
+Priority model (score is the sort key; ties break oldest `updatedAt` first;
+`priority/critical-urgent` adds +15 on any source; `priority/backlog` drops an
+issue to 35):
+
+| Source / signal                          | Score |
+| ---------------------------------------- | ----- |
+| Jira Blocker                             | 100   |
+| Jira Critical, review PR `priority/critical-urgent` | 90 |
+| Review-requested PR                      | 85    |
+| TODO.md `## Now`                         | 75    |
+| Jira Major                               | 70    |
+| GitHub issue assigned to me              | 60    |
+| Jira Normal                              | 55    |
+| Jira Undefined                           | 50    |
+| PR I created, non-draft                  | 50    |
+| PR I created, draft                      | 40    |
+| Jira Minor                               | 40    |
+| GitHub issue with `priority/backlog`     | 35    |
+| TODO.md `## Later`                       | 30 (excluded from "now") |
+
+Deduplicate on repository + number — a PR that is also a TODO item stays one
+row at the higher score with all sources named. A Jira ticket and its GitHub
+PR are separate rows; annotate the pairing when the summaries match (CNV
+tickets link via `Jira-ticket:` in the PR body per the repo's PR guidelines).
+
+Output: one table, priority descending, columns priority, item (linked),
+source, updated. State the counts per source and name what was excluded
+(review PRs blocked by `needs-rebase`/`hold`, `## Later` items).
 
 ## Failure modes
 
