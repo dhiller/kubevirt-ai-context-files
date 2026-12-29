@@ -9,3 +9,5 @@
 - [ ] CANNIER: configurable rerun boundaries, wire into check-tests-for-flakes ([CNV-54579](https://redhat.atlassian.net/browse/CNV-54579))
 
 ## Later
+
+- [ ] Check on the cdi fossa lane enablement PR project-infra#5787 (https://github.com/kubevirt/project-infra/pull/5787) — unhold once the fossa issues on cdi main are resolved, confirm with a green `/rehearse pull-containerized-data-importer-fossa` first (libnbd exception pending: https://github.com/cncf/foundation/issues/1637)
