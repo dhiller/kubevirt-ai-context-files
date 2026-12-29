@@ -58,7 +58,8 @@ For example, `kubevirt/kubevirtci` is checked out at `kubevirt.io/kubevirtci/` r
 
 Shared skills owned by this context repository live in
 `~/Projects/github.com/.agents/skills/`: `copy-lanes`, `go-dev`,
-`pending-reviews`, and `opencode-config-sync`. Matching entries in `.claude/skills/` are compatibility
+`pending-reviews`, `opencode-config-sync`, and `review-prow-job`.
+Matching entries in `.claude/skills/` are compatibility
 symlinks, not independent definitions.
 
 Entries in `~/Projects/github.com/.claude/skills/` may also point to skills owned
