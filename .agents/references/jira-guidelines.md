@@ -11,7 +11,7 @@ different values:
 | Field        | Default              |
 | ------------ | -------------------- |
 | Project      | CNV                  |
-| Issue type   | Task                 |
+| Issue type   | Story                |
 | Components   | Upstream CI Platform |
 | Label        | operations           |
 | Story points | 5                    |
@@ -21,11 +21,11 @@ different values:
 
 Include the defaults in the creation preview; do not apply them silently.
 Story points are a proposed default, not an independently established estimate.
-Project `CNV` and issue type `Task` have been verified on the Red Hat Jira site:
-`Task` exists in CNV, and CNV has an `Upstream CI Platform` component.
-In CNV's Task create metadata the components field is named `Components`
-(plural, fieldId `components`); `Component` (singular) is rejected when set
-via a field list on `createJiraIssue`. Values resolve by component name, e.g.
+Project `CNV` and issue type `Story` have been verified on the Red Hat Jira site:
+`Story` exists in CNV, and CNV has an `Upstream CI Platform` component.
+In CNV's create metadata for Task and Story the components field is named
+`Components` (plural, fieldId `components`); `Component` (singular) is rejected
+when set via a field list on `createJiraIssue`. Values resolve by component name, e.g.
 `{ "name": "Components", "value": [{ "name": "Upstream CI Platform" }] }`.
 Sprint: assign the sprint the team's recent issues use. Resolve it at
 creation time — read the Sprint field (`customfield_10020`) from recent CNV

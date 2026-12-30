@@ -1,6 +1,6 @@
 ---
 name: todo
-description: Work with the TODO.md system under ~/Projects/github.com — find, read and update only the authoritative TODO.md files (those tracked by kubevirt-ai-context-files, plus the global dotfiles file), following the conventions and staging changes for the owner to commit.
+description: Work with the TODO.md system under ~/Projects/github.com — find, read and update only the authoritative TODO.md files (those tracked by kubevirt-ai-context-files, plus the global dotfiles file), following the conventions and committing and pushing TODO.md changes directly to kubevirt-ai-context-files.
 when_to_use: Use when the user asks to see, search, summarize or update todos, when planning work that should consult a repo's TODO.md, when adding, ticking or pruning todo items, whenever a TODO.md lookup must not pick up vendor folders or untracked files, or when the user asks for an aggregated "what do I need to do now" overview across TODO.md, GitHub issues and PRs, and the current Jira sprint.
 allowed-tools: Bash(git *), Bash(gh *)
 ---
@@ -48,15 +48,19 @@ The global file is not part of that repo (dotfiles is an embedded repository): i
 - Agents: read the relevant TODO.md before planning work; append items discovered while working; tick `[x]` when finishing one. Never reorder, rewrite or delete entries you did not add — flag stale ones to the user instead.
 - Never mirror items into OpenChamber Todos: TODO.md is durable repo work, OpenChamber Todos is ephemeral session work.
 
-## Updating — stage, never commit
+## Updating — TODO.md changes are committed and pushed directly
 
-TODO.md is ignored globally (`~/.config/git/ignore`), so the nested repos never see it. Agents **stage only** — never `git commit`, never `git push`; the owner reviews the index and commits personally. This holds for kubevirt-ai-context-files and for dotfiles alike.
+TODO.md is ignored globally (`~/.config/git/ignore`), so the nested repos never see it. **Every change to a TODO.md tracked by kubevirt-ai-context-files MUST be committed and pushed to `origin main` immediately by the agent making it** — that push is the sync. This is the sole exception to the repository's never-commit guardrail; everything else in the repository stays stage-only and the owner commits personally. The global dotfiles TODO.md follows the same rule, applied to the dotfiles repository (`~/Projects/github.com/dhiller/dotfiles`, branch `worklaptop`, remote `origin`): `git add -f TODO.md`, then the same pathspec `chore(TODO)` commit, then `git push origin worklaptop`. Everything else in dotfiles stays stage-only; the owner commits.
 
-Edit an existing tracked file, then stage it:
+Edit an existing tracked file, then commit and push only the TODO paths, so unrelated staged work stays staged:
 
 ```bash
 git -C ~/Projects/github.com add -f <path>
+git -C ~/Projects/github.com commit --signoff -m "chore(TODO): <what changed>" -m "Assisted-by: <agent name and model> <attribution email>" -- <path>
+git -C ~/Projects/github.com push origin main
 ```
+
+Conventional commit with `TODO` scope (`chore(TODO): tick …`, `chore(TODO): add …`), `--signoff`, exactly one `Assisted-by:` trailer, no GitHub issue/PR references in the message. Committing directly to `main` is correct here — the default-branch guardrail does not apply to TODO.md changes.
 
 (Plain `git add` refuses with an ignored-path complaint; `git add -u` also works.)
 
@@ -67,9 +71,11 @@ git -C ~/Projects/github.com hash-object -w <path>
 git -C ~/Projects/github.com update-index --add --cacheinfo 100644,<hash>,<path>
 ```
 
-A new file in a parent directory or at the tree root sits outside the embedded repos: whitelist it in `~/Projects/github.com/.gitignore` first (unignore the parent directory, then the file, matching the `!kubevirt.io/` / `!kubevirt.io/TODO.md` pattern), then `git add <path>`.
+…then `git commit -- <path>` and push as above.
 
-Removing a file entirely: `git rm --cached <path>`, then delete the file.
+A new file in a parent directory or at the tree root sits outside the embedded repos: whitelist it in `~/Projects/github.com/.gitignore` first (unignore the parent directory, then the file, matching the `!kubevirt.io/` / `!kubevirt.io/TODO.md` pattern), then `git add <path>` and commit as above.
+
+Removing a file entirely: `git rm --cached <path>`, delete the file, commit the removal as above.
 
 ## Aggregated overview: everything that needs doing now
 

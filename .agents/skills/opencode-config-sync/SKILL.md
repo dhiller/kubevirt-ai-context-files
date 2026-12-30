@@ -1,9 +1,9 @@
 ---
 name: OpenCode Config Sync
-description: Weekly advisory check that compares the upstream OpenCode config baseline (Red Hat harness-configs) against the local global config, reports which upstream updates are already incorporated, proposes an adoption plan, and smoke-tests each configured or proposed model reference for actual usability. Use when asked to run the weekly opencode config sync/check, to review pending upstream config updates, or to verify configured models are reachable.
+description: Daily advisory check that compares the upstream OpenCode config baseline (Red Hat harness-configs) against the local global config, reports which upstream updates are already incorporated, proposes an adoption plan, and smoke-tests each configured or proposed model reference for actual usability. Use when asked to run the daily opencode config sync/check, to review pending upstream config updates, or to verify configured models are reachable.
 ---
 
-# Weekly upstream OpenCode config sync check
+# Daily upstream OpenCode config sync check
 
 Compare the upstream baseline configuration against the local global OpenCode
 configuration, report which upstream updates are already incorporated, which
@@ -92,7 +92,7 @@ inspect or compare project-level `opencode.json(c)` files in repositories.
      Record the reply snippet for passes and the verbatim trimmed error for
      failures.
    - Each test spends a few tokens on one minimal prompt; that bounded cost
-     is part of this weekly check. Do not send larger prompts or run model
+     is part of this daily check. Do not send larger prompts or run model
      comparisons.
    - If every test fails because the `opencode` CLI or background service
      is unavailable, record the whole check as failed for that reason
