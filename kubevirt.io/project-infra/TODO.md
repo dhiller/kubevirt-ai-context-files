@@ -2,7 +2,7 @@
 
 ## Now
 
-- [ ] CANNIER: cross-validate the model, persist metrics and the trained model artifact ([CNV-54576](https://redhat.atlassian.net/browse/CNV-54576)) — flakiness value from flakefinder JSON done 2026-12-30, decisions in [PLAN.md](https://github.com/dhiller/project-infra/blob/finalize-cannier-implementation/robots/cannier/PLAN.md), remaining: train/test split with per-class metrics, store the model instead of training at startup
+- [ ] CANNIER: cross-validate the model, persist metrics and the trained model artifact ([CNV-54576](https://redhat.atlassian.net/browse/CNV-54576)) — flakiness value from flakefinder JSON done 2026-12-30, decisions in [PLAN.md](https://github.com/dhiller-github-bot/project-infra/blob/finalize-cannier-implementation/robots/cannier/PLAN.md), remaining: train/test split with per-class metrics, store the model instead of training at startup
 - [ ] CANNIER: deploy model service into workloads cluster ([CNV-54577](https://redhat.atlassian.net/browse/CNV-54577))
 - [ ] CANNIER: configurable rerun boundaries, wire into check-tests-for-flakes ([CNV-54579](https://redhat.atlassian.net/browse/CNV-54579))
 
